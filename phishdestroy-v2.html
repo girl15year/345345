@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishDestroy - Threat Intelligence Platform</title>
+    <meta name="description" content="We destroy malicious phishing and scam domains. Comprehensive threat intelligence feed with 500,000+ blocked threats since 2019.">
+    <link rel="icon" type="image/x-icon" href="https://destroyico.pages.dev/assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #000000;
+            --bg-deep: #030508;
+            --bg-surface: rgba(8, 12, 20, 0.85);
+            --bg-card: rgba(12, 18, 30, 0.7);
+            --text-primary: #ffffff;
+            --text-secondary: #7a8599;
+            --accent-cyber: #00ffff;
+            --accent-neon: #ff00ff;
+            --accent-electric: #00ff88;
+            --accent-warning: #ff3366;
+            --accent-gold: #ffd700;
+            --glow-cyan: 0 0 30px rgba(0, 255, 255, 0.5);
+            --glow-neon: 0 0 30px rgba(255, 0, 255, 0.5);
+            --glow-electric: 0 0 30px rgba(0, 255, 136, 0.5);
+            --border-glow: rgba(0, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--bg-void);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-void);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent-cyber), var(--accent-neon));
+            border-radius: 4px;
+        }
+
+        /* Animated Background */
+        .cyber-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .cyber-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 60% at 80% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 80% at 50% 80%, rgba(0, 255, 136, 0.08) 0%, transparent 50%);
+            animation: nebulaPulse 15s ease-in-out infinite;
+        }
+
+        @keyframes nebulaPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Grid Lines */
+        .grid-lines {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            animation: gridScroll 30s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes gridScroll {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(80px); }
+        }
+
+        /* Scan Line Effect */
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyber), transparent);
+            animation: scanDown 4s linear infinite;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        @keyframes scanDown {
+            0% { top: -4px; }
+            100% { top: 100vh; }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-cyber);
+            border-radius: 50%;
+            animation: particleFloat 20s linear infinite;
+            box-shadow: 0 0 10px var(--accent-cyber);
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        /* Main Content */
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* Logo Container */
+        .logo-container {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .logo-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 280px;
+            border: 2px solid var(--accent-cyber);
+            border-radius: 50%;
+            animation: ringRotate 20s linear infinite;
+        }
+
+        .logo-ring::before,
+        .logo-ring::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 1px dashed rgba(0, 255, 255, 0.3);
+        }
+
+        .logo-ring::before {
+            width: 320px;
+            height: 320px;
+            animation: ringRotate 25s linear infinite reverse;
+        }
+
+        .logo-ring::after {
+            width: 360px;
+            height: 360px;
+            animation: ringRotate 30s linear infinite;
+        }
+
+        @keyframes ringRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .logo-icon {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(255, 0, 255, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 
+                0 0 60px rgba(0, 255, 255, 0.3),
+                inset 0 0 60px rgba(0, 255, 255, 0.1);
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 60px rgba(0, 255, 255, 0.3),
+                    inset 0 0 60px rgba(0, 255, 255, 0.1);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 100px rgba(0, 255, 255, 0.5),
+                    inset 0 0 80px rgba(0, 255, 255, 0.2);
+            }
+        }
+
+        .logo-icon img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.8));
+        }
+
+        /* Glitch Title */
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: linear-gradient(90deg, var(--accent-cyber), var(--text-primary), var(--accent-neon));
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 4s linear infinite;
+        }
+
+        @keyframes titleShine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .hero-title::before,
+        .hero-title::after {
+            content: 'We Destroy Phishing';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, var(--accent-cyber), var(--text-primary), var(--accent-neon));
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-title::before {
+            animation: glitch1 3s infinite linear alternate-reverse;
+            clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+        }
+
+        .hero-title::after {
+            animation: glitch2 2s infinite linear alternate-reverse;
+            clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+        }
+
+        @keyframes glitch1 {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-5px, 2px); }
+            94% { transform: translate(5px, -2px); }
+            96% { transform: translate(-3px, 1px); }
+            98% { transform: translate(3px, -1px); }
+        }
+
+        @keyframes glitch2 {
+            0%, 90%, 100% { transform: translate(0); }
+            91% { transform: translate(4px, -1px); }
+            93% { transform: translate(-4px, 1px); }
+            95% { transform: translate(2px, -2px); }
+            97% { transform: translate(-2px, 2px); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 700px;
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        .hero-subtitle strong {
+            color: var(--accent-cyber);
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 4rem;
+        }
+
+        .cyber-btn {
+            position: relative;
+            padding: 1rem 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            color: var(--text-primary);
+            background: transparent;
+            border: 2px solid var(--accent-cyber);
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+
+        .cyber-btn:hover {
+            background: rgba(0, 255, 255, 0.1);
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-3px);
+        }
+
+        .cyber-btn.primary {
+            background: linear-gradient(135deg, var(--accent-cyber), rgba(0, 255, 255, 0.7));
+            color: var(--bg-void);
+            border: none;
+        }
+
+        .cyber-btn.primary:hover {
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-cyber));
+            box-shadow: 0 0 50px rgba(0, 255, 255, 0.6);
+        }
+
+        /* Corner Decorations */
+        .cyber-btn::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid var(--accent-neon);
+            border-right: 2px solid var(--accent-neon);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        .stat-card {
+            position: relative;
+            background: var(--bg-card);
+            padding: 2rem;
+            border: 1px solid var(--border-glow);
+            backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyber), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent-cyber);
+            box-shadow: var(--glow-cyan), inset 0 0 30px rgba(0, 255, 255, 0.05);
+        }
+
+        .stat-card.cyan { --card-accent: var(--accent-cyber); }
+        .stat-card.green { --card-accent: var(--accent-electric); }
+        .stat-card.pink { --card-accent: var(--accent-neon); }
+        .stat-card.gold { --card-accent: var(--accent-gold); }
+
+        .stat-card:hover {
+            border-color: var(--card-accent);
+            box-shadow: 0 0 30px color-mix(in srgb, var(--card-accent) 50%, transparent);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: var(--card-accent);
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        .stat-icon::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border: 1px solid var(--card-accent);
+            opacity: 0.3;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.1; }
+        }
+
+        .stat-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--card-accent);
+            text-shadow: 0 0 20px color-mix(in srgb, var(--card-accent) 50%, transparent);
+        }
+
+        .stat-badge {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.3rem 0.6rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--card-accent);
+            color: var(--card-accent);
+            margin-top: 0.8rem;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            display: inline-block;
+            padding: 0 2rem;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyber));
+        }
+
+        .section-title::before { right: 100%; }
+        .section-title::after { left: 100%; transform: rotate(180deg); }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Download Formats Grid */
+        .formats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .formats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .formats-grid { grid-template-columns: 1fr; }
+        }
+
+        .format-card {
+            position: relative;
+            background: var(--bg-card);
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .format-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .format-card:hover::before { opacity: 1; }
+
+        .format-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-cyber);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .format-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .format-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--accent-cyber);
+        }
+
+        .format-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .code-snippet {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 0.6rem 1rem;
+            border-left: 3px solid var(--accent-cyber);
+            color: var(--accent-electric);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .download-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        .dl-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.5rem;
+            text-align: center;
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .dl-btn:hover {
+            background: var(--accent-cyber);
+            color: var(--bg-void);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .dl-btn.live {
+            border-color: rgba(0, 255, 136, 0.3);
+        }
+
+        .dl-btn.live:hover {
+            background: var(--accent-electric);
+            box-shadow: var(--glow-electric);
+        }
+
+        /* Data Feeds Grid */
+        .feeds-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .feeds-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .feeds-grid { grid-template-columns: 1fr; }
+        }
+
+        .feed-card {
+            position: relative;
+            background: var(--bg-card);
+            padding: 2rem;
+            border: 1px solid rgba(255, 0, 255, 0.15);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feed-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-neon);
+            box-shadow: var(--glow-neon);
+        }
+
+        .feed-badge {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.3rem 0.8rem;
+            border: 1px solid;
+            display: inline-block;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            width: fit-content;
+        }
+
+        .feed-badge.primary { color: var(--accent-warning); border-color: var(--accent-warning); }
+        .feed-badge.live { color: var(--accent-neon); border-color: var(--accent-neon); }
+        .feed-badge.community { color: var(--accent-cyber); border-color: var(--accent-cyber); }
+        .feed-badge.root { color: var(--accent-gold); border-color: var(--accent-gold); }
+        .feed-badge.allow { color: var(--accent-electric); border-color: var(--accent-electric); }
+
+        .feed-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .feed-desc {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .feed-link {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--accent-cyber);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            text-align: center;
+        }
+
+        .feed-link:hover {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: var(--accent-cyber);
+        }
+
+        /* Sources Section */
+        .sources-section {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .source-card {
+            position: relative;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 136, 0, 0.2);
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .source-card:hover {
+            transform: translateX(10px);
+            border-color: #ff8800;
+            box-shadow: 0 0 30px rgba(255, 136, 0, 0.3);
+        }
+
+        .source-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .source-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .source-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .source-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .source-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Methods Section */
+        .method-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 51, 102, 0.2);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .method-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent-warning), var(--accent-neon));
+        }
+
+        .method-card:hover {
+            transform: translateX(10px);
+            border-color: var(--accent-warning);
+            box-shadow: 0 0 40px rgba(255, 51, 102, 0.2);
+        }
+
+        .method-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent-warning);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .method-list {
+            list-style: none;
+        }
+
+        .method-list li {
+            padding: 0.8rem 0 0.8rem 2rem;
+            position: relative;
+            color: var(--text-secondary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .method-list li:last-child { border-bottom: none; }
+
+        .method-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyber);
+            font-size: 1.2rem;
+        }
+
+        .method-list li strong {
+            color: var(--text-primary);
+        }
+
+        /* Community Grid */
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .community-card {
+            background: var(--bg-card);
+            padding: 1.2rem;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .community-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyber);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .community-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .community-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .community-author {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid rgba(0, 255, 255, 0.1);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .social-btn {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            padding: 0.7rem 1.2rem;
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-btn:hover {
+            background: rgba(0, 255, 255, 0.15);
+            border-color: var(--accent-cyber);
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-3px);
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .footer-link {
+            font-family: 'Rajdhani', sans-serif;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-cyber);
+        }
+
+        .copyright {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .copyright strong {
+            color: var(--accent-cyber);
+        }
+
+        /* Terminal About Section */
+        .terminal-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            padding: 2rem;
+            font-family: 'Space Mono', monospace;
+            position: relative;
+            max-width: 900px;
+            margin: 3rem auto 0;
+        }
+
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #ff5f56; }
+        .terminal-dot.yellow { background: #ffbd2e; }
+        .terminal-dot.green { background: #27c93f; }
+
+        .terminal-content {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .terminal-content p {
+            margin-bottom: 1rem;
+        }
+
+        .terminal-content strong {
+            color: var(--accent-cyber);
+        }
+
+        .terminal-content .highlight {
+            color: var(--accent-electric);
+        }
+
+        /* Status Badges */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            .status-grid { grid-template-columns: 1fr; }
+        }
+
+        .status-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border: 1px solid rgba(0, 255, 255, 0.1);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-card h4 {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .shield-img {
+            height: 24px;
+            margin: 0.3rem 0;
+            filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { padding: 1.5rem; }
+            .section { padding: 4rem 1.5rem; }
+            .method-card { padding: 1.5rem; }
+            .logo-ring { width: 220px; height: 220px; }
+            .logo-ring::before { width: 260px; height: 260px; }
+            .logo-ring::after { width: 300px; height: 300px; }
+            .logo-icon { width: 160px; height: 160px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="cyber-bg"></div>
+    <div class="grid-lines"></div>
+    <div class="scan-line"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="logo-container">
+                <div class="logo-ring"></div>
+                <div class="logo-icon">
+                    <img src="https://destroyico.pages.dev/assets/logo.png" alt="PhishDestroy">
+                </div>
+            </div>
+
+            <h1 class="hero-title">We Destroy Phishing</h1>
+            <p class="hero-subtitle">
+                Comprehensive threat intelligence feed. <strong>500,000+</strong> domains blocked since 2019.<br>
+                Real-time protection for your security infrastructure.
+            </p>
+
+            <div class="action-buttons">
+                <a href="https://github.com/phishdestroy/destroylist" class="cyber-btn primary" target="_blank">
+                    ⚡ Get the Lists
+                </a>
+                <a href="https://phishdestroy.io" class="cyber-btn" target="_blank">
+                    🔗 Visit Website
+                </a>
+            </div>
+
+            <!-- Status Badges -->
+            <div class="status-grid">
+                <div class="status-card">
+                    <h4>Primary Network</h4>
+                    <img class="shield-img" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/phishdestroy/destroylist/main/count.json&style=flat-square&color=red&label=Total%20Threats" alt="Primary Total">
+                    <br>
+                    <img class="shield-img" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/active_count.json&style=flat-square&label=Active%20Nodes" alt="Primary Active">
+                </div>
+                <div class="status-card">
+                    <h4>Community Network</h4>
+                    <img class="shield-img" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/count.json&style=flat-square&color=blue&label=Total%20Reported" alt="Community Total">
+                    <br>
+                    <img class="shield-img" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/live_count.json&style=flat-square&color=brightgreen&label=Verified%20Live" alt="Community Live">
+                </div>
+                <div class="status-card">
+                    <h4>Threat Velocity (24h)</h4>
+                    <img class="shield-img" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/today_added.json&style=flat-square&label=Primary%20New" alt="Today Primary">
+                    <br>
+                    <img class="shield-img" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/today_community.json&style=flat-square&label=Community%20New" alt="Today Community">
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card cyan">
+                    <div class="stat-icon">📡</div>
+                    <div class="stat-label">Primary Feed</div>
+                    <div class="stat-number" id="primaryCount">...</div>
+                    <div class="stat-badge">Real-time</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-label">Active Now</div>
+                    <div class="stat-number" id="primaryLiveCount">...</div>
+                    <div class="stat-badge">DNS Verified</div>
+                </div>
+                <div class="stat-card pink">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-label">Community</div>
+                    <div class="stat-number" id="communityCount">...</div>
+                    <div class="stat-badge">Every 2h</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-icon">🌐</div>
+                    <div class="stat-label">Live Feed</div>
+                    <div class="stat-number" id="communityLiveCount">...</div>
+                    <div class="stat-badge">DNS Verified</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Formats Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Download Formats</h2>
+                <p class="section-subtitle">Ready-to-use blocklists. Integrate in seconds.</p>
+            </div>
+
+            <div class="formats-grid">
+                <div class="format-card">
+                    <span class="format-icon">📄</span>
+                    <h3 class="format-title">Plain Text</h3>
+                    <p class="format-desc">One domain per line. Universal.</p>
+                    <div class="code-snippet">domain.com</div>
+                    <div class="download-buttons">
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary/domains.txt" class="dl-btn" target="_blank">Primary</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/domains.txt" class="dl-btn live" target="_blank">Pri. Live</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community/domains.txt" class="dl-btn" target="_blank">Community</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/domains.txt" class="dl-btn live" target="_blank">Com. Live</a>
+                    </div>
+                </div>
+
+                <div class="format-card">
+                    <span class="format-icon">🛡️</span>
+                    <h3 class="format-title">Hosts File</h3>
+                    <p class="format-desc">Pi-hole, Windows, System level.</p>
+                    <div class="code-snippet">0.0.0.0 domain.com</div>
+                    <div class="download-buttons">
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary/hosts.txt" class="dl-btn" target="_blank">Primary</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/hosts.txt" class="dl-btn live" target="_blank">Pri. Live</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community/hosts.txt" class="dl-btn" target="_blank">Community</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/hosts.txt" class="dl-btn live" target="_blank">Com. Live</a>
+                    </div>
+                </div>
+
+                <div class="format-card">
+                    <span class="format-icon">🚫</span>
+                    <h3 class="format-title">AdBlock Plus</h3>
+                    <p class="format-desc">uBlock Origin, AdGuard extensions.</p>
+                    <div class="code-snippet">||domain.com^</div>
+                    <div class="download-buttons">
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary/adblock.txt" class="dl-btn" target="_blank">Primary</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/adblock.txt" class="dl-btn live" target="_blank">Pri. Live</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community/adblock.txt" class="dl-btn" target="_blank">Community</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/adblock.txt" class="dl-btn live" target="_blank">Com. Live</a>
+                    </div>
+                </div>
+
+                <div class="format-card">
+                    <span class="format-icon">🌐</span>
+                    <h3 class="format-title">Dnsmasq</h3>
+                    <p class="format-desc">Routers (OpenWRT) & Servers.</p>
+                    <div class="code-snippet">address=/d.com/0.0.0.0</div>
+                    <div class="download-buttons">
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary/dnsmasq.conf" class="dl-btn" target="_blank">Primary</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/dnsmasq.conf" class="dl-btn live" target="_blank">Pri. Live</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community/dnsmasq.conf" class="dl-btn" target="_blank">Community</a>
+                        <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/community_active/dnsmasq.conf" class="dl-btn live" target="_blank">Com. Live</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Feeds Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Data Feeds</h2>
+                <p class="section-subtitle">Raw JSON for developers. Auto-updated.</p>
+            </div>
+
+            <div class="feeds-grid">
+                <div class="feed-card">
+                    <span class="feed-badge primary">🔥 Primary</span>
+                    <h3 class="feed-title">Main List</h3>
+                    <p class="feed-desc">Complete curated blocklist. Real-time.</p>
+                    <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json" class="feed-link" target="_blank">/main/list.json</a>
+                </div>
+
+                <div class="feed-card">
+                    <span class="feed-badge live">⚡ Active</span>
+                    <h3 class="feed-title">Active Domains</h3>
+                    <p class="feed-desc">DNS-verified live only. 24h update.</p>
+                    <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/active_domains.json" class="feed-link" target="_blank">/dns/active_domains.json</a>
+                </div>
+
+                <div class="feed-card">
+                    <span class="feed-badge community">👥 Community</span>
+                    <h3 class="feed-title">Aggregated</h3>
+                    <p class="feed-desc">From 12+ sources. 2h update.</p>
+                    <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/blocklist.json" class="feed-link" target="_blank">/community/blocklist.json</a>
+                </div>
+
+                <div class="feed-card">
+                    <span class="feed-badge live">⚡ Com. Live</span>
+                    <h3 class="feed-title">Community Live</h3>
+                    <p class="feed-desc">Community DNS verified. 24h update.</p>
+                    <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/live_blocklist.json" class="feed-link" target="_blank">/community/live_blocklist.json</a>
+                </div>
+
+                <div class="feed-card">
+                    <span class="feed-badge root">🌳 Roots</span>
+                    <h3 class="feed-title">Root Domains</h3>
+                    <p class="feed-desc">No subdomains. Roots only.</p>
+                    <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/active_root_domains.json" class="feed-link" target="_blank">/rootlist/active_root.json</a>
+                </div>
+
+                <div class="feed-card">
+                    <span class="feed-badge allow">✅ Allow</span>
+                    <h3 class="feed-title">Allowlist</h3>
+                    <p class="feed-desc">Verified legitimate domains.</p>
+                    <a href="https://raw.githubusercontent.com/phishdestroy/destroylist/main/allow/allowlist.json" class="feed-link" target="_blank">/allow/allowlist.json</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integrated Sources -->
+        <section class="sources-section">
+            <div class="section-header" style="max-width: 1400px; margin: 0 auto 3rem;">
+                <h2 class="section-title">Integrated Intelligence</h2>
+                <p class="section-subtitle">Powered by industry-leading threat feeds</p>
+            </div>
+
+            <div class="sources-grid">
+                <a href="https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/master/src/config.json" class="source-card" target="_blank">
+                    <div class="source-icon">
+                        <img src="https://avatars.githubusercontent.com/u/11744586?s=200&v=4" alt="MetaMask">
+                    </div>
+                    <div class="source-info">
+                        <div class="source-name">MetaMask</div>
+                        <div class="source-desc">Official Ethereum wallet phishing detection</div>
+                    </div>
+                </a>
+
+                <a href="https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json" class="source-card" target="_blank">
+                    <div class="source-icon">
+                        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Flh3.googleusercontent.com%2FN5GVcCBmEvUhUILgs-wcLEJCYPBA5I71Uy2FVVwhR27psZ5cxh26tXoO1GWLifPpxmDSCBjHv-62Xo8EdQnWDbDLjg%3Ds128-rj-sc0x00ffffff&f=1&nofb=1" alt="ScamSniffer">
+                    </div>
+                    <div class="source-info">
+                        <div class="source-name">ScamSniffer</div>
+                        <div class="source-desc">Real-time Web3 anti-scam platform</div>
+                    </div>
+                </a>
+
+                <a href="https://raw.githubusercontent.com/polkadot-js/phishing/master/all.json" class="source-card" target="_blank">
+                    <div class="source-icon">
+                        <img src="https://polkadot.js.org/favicon.ico" alt="Polkadot">
+                    </div>
+                    <div class="source-info">
+                        <div class="source-name">Polkadot JS</div>
+                        <div class="source-desc">Polkadot ecosystem phishing list</div>
+                    </div>
+                </a>
+
+                <a href="https://raw.githubusercontent.com/codeesura/Anti-phishing-extension/main/phishing-sites-list.json" class="source-card" target="_blank">
+                    <div class="source-icon">
+                        <img src="https://avatars.githubusercontent.com/u/120671243?v=4" alt="Codeesura">
+                    </div>
+                    <div class="source-info">
+                        <div class="source-name">Codeesura</div>
+                        <div class="source-desc">Community anti-phishing extension</div>
+                    </div>
+                </a>
+
+                <a href="https://raw.githubusercontent.com/chartingshow/crypto-firewall/master/src/blacklists/domains-only.txt" class="source-card" target="_blank">
+                    <div class="source-icon">
+                        <img src="https://avatars.githubusercontent.com/u/150925226?s=200&v=4" alt="Crypto Firewall">
+                    </div>
+                    <div class="source-info">
+                        <div class="source-name">Crypto Firewall</div>
+                        <div class="source-desc">Cryptocurrency security blocklists</div>
+                    </div>
+                </a>
+
+                <a href="https://raw.githubusercontent.com/openphish/public_feed/main/feed.txt" class="source-card" target="_blank">
+                    <div class="source-icon">
+                        <img src="https://i.ibb.co/hJ74TV7P/openphish-1.png" alt="OpenPhish">
+                    </div>
+                    <div class="source-info">
+                        <div class="source-name">OpenPhish</div>
+                        <div class="source-desc">Public phishing intelligence feed</div>
+                    </div>
+                </a>
+
+                <a href="https://raw.githubusercontent.com/security-alliance/blocklists/refs/heads/main/domain.txt" class="source-card" target="_blank">
+                    <div class="source-icon">
+                        <img src="https://avatars.githubusercontent.com/u/141400526?s=130&v=4" alt="SEAL">
+                    </div>
+                    <div class="source-info">
+                        <div class="source-name">Security Alliance</div>
+                        <div class="source-desc">Web3 security coalition blocklists</div>
+                    </div>
+                </a>
+
+                <a href="https://raw.githubusercontent.com/enkryptcom/phishing-detect/refs/heads/main/dist/lists/blacklist.json" class="source-card" target="_blank">
+                    <div class="source-icon">
+                        <img src="https://avatars.githubusercontent.com/u/47159500?s=200&v=4" alt="Enkrypt">
+                    </div>
+                    <div class="source-info">
+                        <div class="source-name">Enkrypt</div>
+                        <div class="source-desc">Multi-chain wallet phishing detection</div>
+                    </div>
+                </a>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://phishdestroy.io/tools" class="cyber-btn" target="_blank">
+                    View All Sources →
+                </a>
+            </div>
+        </section>
+
+        <!-- Methods Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">How We Destroy Threats</h2>
+            </div>
+
+            <div class="method-card">
+                <h3 class="method-title">🔥 Active Threat Neutralization</h3>
+                <ul class="method-list">
+                    <li><strong>We don't just collect - we destroy.</strong> Unlike passive blocklists, we actively take down malicious infrastructure</li>
+                    <li>Direct reporting to registrars, hosting providers, and network operators for immediate domain suspension</li>
+                    <li>Automated abuse complaints filed within minutes of threat detection</li>
+                    <li>Collaboration with law enforcement for high-severity campaigns</li>
+                </ul>
+            </div>
+
+            <div class="method-card">
+                <h3 class="method-title">🎯 Multi-Source Intelligence</h3>
+                <ul class="method-list">
+                    <li><strong>Google Ads monitoring:</strong> Continuous scanning of paid search results for malicious ads</li>
+                    <li><strong>Social media crawling:</strong> Twitter, Discord, Telegram monitoring for phishing campaigns</li>
+                    <li><strong>DNS monitoring:</strong> Real-time tracking of new domain registrations</li>
+                    <li><strong>Honeypots & traps:</strong> Decoy wallets and services to catch scammers</li>
+                </ul>
+            </div>
+
+            <div class="method-card">
+                <h3 class="method-title">⚡ Real-Time Processing</h3>
+                <ul class="method-list">
+                    <li>New threats added to blocklists within <strong>15 minutes</strong> of verification</li>
+                    <li>Automated DNS verification ensures domains are actively malicious before listing</li>
+                    <li>GitHub Actions-powered CI/CD for instant list updates</li>
+                </ul>
+            </div>
+
+            <!-- Terminal About -->
+            <div class="terminal-card">
+                <div class="terminal-header">
+                    <div class="terminal-dot red"></div>
+                    <div class="terminal-dot yellow"></div>
+                    <div class="terminal-dot green"></div>
+                </div>
+                <div class="terminal-content">
+                    <p>
+                        <strong>Since 2019</strong>, we've successfully <span class="highlight">neutralized over 500,000 threats</span> across 25+ networks, preventing millions of dollars in potential losses to crypto users worldwide.
+                    </p>
+                    <p>
+                        <strong>Our mission:</strong> Destroy phishing infrastructure before it destroys your crypto.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Community Contributors</h2>
+            </div>
+
+            <div class="community-grid">
+                <a href="https://github.com/hagezi/dns-blocklists" class="community-card" target="_blank">
+                    <span class="community-icon">🛡️</span>
+                    <div class="community-name">Hagezi</div>
+                    <div class="community-author">hagezi</div>
+                </a>
+                <a href="https://github.com/PolishFiltersTeam/KADhosts" class="community-card" target="_blank">
+                    <span class="community-icon">🇵🇱</span>
+                    <div class="community-name">KAD</div>
+                    <div class="community-author">PolishFilters</div>
+                </a>
+                <a href="https://github.com/bigdargon/hostsVN" class="community-card" target="_blank">
+                    <span class="community-icon">🇻🇳</span>
+                    <div class="community-name">hostsVN</div>
+                    <div class="community-author">bigdargon</div>
+                </a>
+                <a href="https://github.com/AdguardTeam/AdGuardSDNSFilter" class="community-card" target="_blank">
+                    <span class="community-icon">🛡️</span>
+                    <div class="community-name">AdGuard DNS</div>
+                    <div class="community-author">AdguardTeam</div>
+                </a>
+                <a href="https://github.com/blocklistproject/Lists" class="community-card" target="_blank">
+                    <span class="community-icon">📋</span>
+                    <div class="community-name">Blocklist Project</div>
+                    <div class="community-author">blocklistproject</div>
+                </a>
+                <a href="https://github.com/StevenBlack/hosts" class="community-card" target="_blank">
+                    <span class="community-icon">⚫</span>
+                    <div class="community-name">Unified hosts</div>
+                    <div class="community-author">StevenBlack</div>
+                </a>
+                <a href="https://github.com/durablenapkin/scamblocklist" class="community-card" target="_blank">
+                    <span class="community-icon">🚫</span>
+                    <div class="community-name">Scam Blocklist</div>
+                    <div class="community-author">durablenapkin</div>
+                </a>
+                <a href="https://github.com/jarelllama/Scam-Blocklist" class="community-card" target="_blank">
+                    <span class="community-icon">⚠️</span>
+                    <div class="community-name">Scam-Blocklist</div>
+                    <div class="community-author">jarelllama</div>
+                </a>
+                <a href="https://openphish.com/" class="community-card" target="_blank">
+                    <span class="community-icon">🐟</span>
+                    <div class="community-name">OpenPhish</div>
+                    <div class="community-author">openphish.com</div>
+                </a>
+                <a href="https://phishtank.org/" class="community-card" target="_blank">
+                    <span class="community-icon">🦈</span>
+                    <div class="community-name">PhishTank</div>
+                    <div class="community-author">phishtank.org</div>
+                </a>
+                <a href="https://urlhaus.abuse.ch/" class="community-card" target="_blank">
+                    <span class="community-icon">🏠</span>
+                    <div class="community-name">URLhaus</div>
+                    <div class="community-author">abuse.ch</div>
+                </a>
+                <a href="https://gitlab.com/malware-filter/urlhaus-filter" class="community-card" target="_blank">
+                    <span class="community-icon">🔍</span>
+                    <div class="community-name">URLhaus Filter</div>
+                    <div class="community-author">malware-filter</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="social-links">
+                <a href="https://phishdestroy.io" class="social-btn" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                    Website
+                </a>
+                <a href="https://t.me/destroy_phish" class="social-btn" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                    Alerts
+                </a>
+                <a href="https://t.me/PhishDestroy_bot" class="social-btn" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                    Bot
+                </a>
+                <a href="https://x.com/Phish_Destroy" class="social-btn" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    Twitter
+                </a>
+                <a href="https://github.com/phishdestroy/destroylist" class="social-btn" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                    GitHub
+                </a>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://phishdestroy.io/appeals/" class="footer-link">Submit Appeal</a>
+                <a href="https://phishdestroy.io/terms" class="footer-link">Terms of Service</a>
+            </div>
+
+            <p class="copyright">
+                © 2019-2025 <strong>PhishDestroy</strong> • Last updated: <span id="lastUpdated">Loading...</span>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Create particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 20) + 's';
+            if (Math.random() > 0.5) {
+                particle.style.background = 'var(--accent-neon)';
+                particle.style.boxShadow = '0 0 10px var(--accent-neon)';
+            }
+            particlesContainer.appendChild(particle);
+        }
+
+        // Fetch counts
+        async function fetchCount(url, elementId) {
+            try {
+                const res = await fetch(url + '?t=' + Date.now());
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                let count = null;
+                if (data && data.schemaVersion && data.message) {
+                    const msg = String(data.message).replace(/[,\s]/g, '');
+                    if (/^\d+$/.test(msg)) count = parseInt(msg, 10);
+                } else if (typeof data === 'number') {
+                    count = data;
+                } else if (Array.isArray(data)) {
+                    count = data.length;
+                } else if (typeof data.count === 'number') {
+                    count = data.count;
+                }
+                if (Number.isFinite(count) && count > 0) {
+                    animateCount(elementId, count);
+                } else {
+                    document.getElementById(elementId).textContent = '—';
+                }
+            } catch (e) {
+                document.getElementById(elementId).textContent = '—';
+            }
+        }
+
+        function animateCount(elementId, target) {
+            const el = document.getElementById(elementId);
+            const duration = 2000;
+            const startTime = performance.now();
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.floor(target * eased);
+                el.textContent = current.toLocaleString();
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        const countUrls = {
+            primary: 'https://raw.githubusercontent.com/phishdestroy/destroylist/main/count.json',
+            primaryLive: 'https://raw.githubusercontent.com/phishdestroy/destroylist/main/dns/active_count.json',
+            community: 'https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/count.json',
+            communityLive: 'https://raw.githubusercontent.com/phishdestroy/destroylist/main/community/live_count.json'
+        };
+
+        fetchCount(countUrls.primary, 'primaryCount');
+        fetchCount(countUrls.primaryLive, 'primaryLiveCount');
+        fetchCount(countUrls.community, 'communityCount');
+        fetchCount(countUrls.communityLive, 'communityLiveCount');
+
+        // Update timestamp
+        function updateLastUpdated() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' };
+            document.getElementById('lastUpdated').textContent = now.toLocaleString('en-US', options);
+        }
+        updateLastUpdated();
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.format-card, .feed-card, .source-card, .method-card, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            observer.observe(el);
+        });
+
+        // Custom cursor trail
+        document.addEventListener('mousemove', (e) => {
+            const trail = document.createElement('div');
+            trail.style.cssText = `
+                position: fixed;
+                left: ${e.clientX}px;
+                top: ${e.clientY}px;
+                width: 5px;
+                height: 5px;
+                background: var(--accent-cyber);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9998;
+                animation: trailFade 0.5s ease-out forwards;
+            `;
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 500);
+        });
+
+        // Add trail animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes trailFade {
+                0% { opacity: 0.8; transform: scale(1); }
+                100% { opacity: 0; transform: scale(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
